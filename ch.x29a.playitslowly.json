@@ -1,7 +1,7 @@
 {
     "id": "ch.x29a.playitslowly",
     "runtime": "org.gnome.Platform",
-    "runtime-version": "49",
+    "runtime-version": "51",
     "sdk": "org.gnome.Sdk",
     "command": "playitslowly",
     "finish-args": [
@@ -17,14 +17,8 @@
         {
             "name": "soundtouch",
             "config-opts": [
-                "--enable-shared", "--disable-static"
-            ],
-            "sources": [
-                {
-                    "type": "archive",
-                    "url": "https://codeberg.org/soundtouch/soundtouch/archive/2.3.1.tar.gz",
-                    "sha256": "42633774f372d8cb0a33333a0ea3b30f357c548626526ac9f6ce018c94042692"
-                }
+                "--enable-shared",
+                "--disable-static"
             ],
             "cleanup": [
                 "*.la",
@@ -33,6 +27,13 @@
                 "/lib/pkgconfig",
                 "/share/aclocal",
                 "/share/doc"
+            ],
+            "sources": [
+                {
+                    "type": "archive",
+                    "url": "https://codeberg.org/soundtouch/soundtouch/archive/2.3.1.tar.gz",
+                    "sha256": "42633774f372d8cb0a33333a0ea3b30f357c548626526ac9f6ce018c94042692"
+                }
             ]
         },
         {
@@ -40,7 +41,6 @@
             "buildsystem": "meson",
             "config-opts": [
                 "--buildtype=release",
-
                 "-Dbase=enabled",
                 "-Dgood=enabled",
                 "-Dbad=enabled",
@@ -60,7 +60,6 @@
                 "-Dintrospection=disabled",
                 "-Ddoc=disabled",
                 "-Dgtk_doc=disabled",
-
                 "-Dgst-plugins-bad:bz2=disabled",
                 "-Dgst-plugins-bad:curl=disabled",
                 "-Dgst-plugins-bad:dash=disabled",
@@ -83,15 +82,6 @@
                 "-Dgst-plugins-bad:orc=disabled",
                 "-Dgst-plugins-bad:soundtouch=enabled"
             ],
-            "sources": [
-                {
-                    "type": "git",
-                    "url": "https://gitlab.freedesktop.org/gstreamer/gstreamer.git",
-                    "tag": "1.22.6",
-                    "commit": "ddb4fbe43149b157efb52b6472313f48308c1dbc",
-                    "disable-submodules": true
-                }
-            ],
             "cleanup": [
                 "/include",
                 "*.la",
@@ -101,6 +91,15 @@
                 "/share/aclocal",
                 "/share/gtk-doc",
                 "/share/man"
+            ],
+            "sources": [
+                {
+                    "type": "git",
+                    "url": "https://gitlab.freedesktop.org/gstreamer/gstreamer.git",
+                    "tag": "1.22.6",
+                    "commit": "ddb4fbe43149b157efb52b6472313f48308c1dbc",
+                    "disable-submodules": true
+                }
             ]
         },
         {
@@ -117,11 +116,10 @@
                 },
                 {
                     "type": "patch",
-                    "path": "0001-force-Gtk3.patch"
-                },
-                {
-                    "type": "patch",
-                    "path": "0002-appdata.patch"
+                    "paths": [
+                        "0001-force-Gtk3.patch",
+                        "0002-appdata.patch"
+                    ]
                 }
             ]
         }
